@@ -1,0 +1,20 @@
+name: Daily PNR status
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 02:30 UTC = 08:00 IST
+  workflow_dispatch:        # lets you run it manually to test
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python pnr_status.py
+        env:
+          PNR: ${{ secrets.PNR }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
